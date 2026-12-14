@@ -123,7 +123,7 @@ footer a{color:#ffd9d4}
 .sw i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
 .ill{background:var(--icebg)}.ill svg{display:block;width:100%;height:auto;aspect-ratio:9/5}
 .ai{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.ai summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ice);min-height:36px;display:flex;align-items:center}.ai p{font-size:14px;color:var(--soft);margin:4px 0 8px}
-.cv{background:var(--icebg);border-bottom:1px solid var(--line)}
+.cv{background:var(--icebg)}
 .cvg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;max-width:720px}
 .cvg label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 .cvg input{font:600 20px Inter,sans-serif;padding:10px 12px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
@@ -149,18 +149,7 @@ footer a{color:#ffd9d4}
   </div>
 </header>
 
-<nav><div class="scroll"><a href="#convert">Rp ⇄ RM</a><a href="#plan">Day by day</a><a href="#photos">Gallery</a><a href="#shots">Photo &amp; OOTD</a><a href="#costs">Costs</a><a href="#split">Split bills</a><a href="#book">Booking</a><a href="#pack">Packing</a><a href="#apps">Apps</a><a href="#food">Halal food</a><a href="#tips">Before you fly</a><a href="#plan-b">More TikTok spots</a></div></nav>
-
-<section class="band cv" id="convert" style="padding-block:20px"><div class="wrap">
-  <h3 style="margin-bottom:10px">Rp ⇄ RM converter</h3>
-  <div class="cvg">
-    <label for="cvi">Rupiah<input id="cvi" inputmode="numeric" autocomplete="off" placeholder="50,000"></label>
-    <span aria-hidden="true">⇄</span>
-    <label for="cvm">Ringgit<input id="cvm" inputmode="decimal" autocomplete="off" placeholder="11.36"></label>
-  </div>
-  <div class="cvq" id="cvq"><button type="button" data-v="10000">Rp10k</button><button type="button" data-v="25000">Rp25k</button><button type="button" data-v="50000">Rp50k</button><button type="button" data-v="100000">Rp100k</button><button type="button" data-v="250000">Rp250k</button><button type="button" data-v="1000000">Rp1 juta</button></div>
-  <div class="cvr"><label for="cvr">RM1 = Rp</label><input id="cvr" inputmode="numeric" autocomplete="off"><span>Change this to today's rate from your bank or money changer. It's saved on this phone.</span></div>
-</div></section>
+<nav><div class="scroll"><a href="#plan">Day by day</a><a href="#photos">Gallery</a><a href="#shots">Photo &amp; OOTD</a><a href="#costs">Costs</a><a href="#split">Split bills</a><a href="#book">Booking</a><a href="#pack">Packing</a><a href="#apps">Apps</a><a href="#food">Halal food</a><a href="#tips">Before you fly</a><a href="#plan-b">More TikTok spots</a></div></nav>
 
 <section class="band" id="plan"><div class="wrap">
   <h2>Day by day</h2>
@@ -193,6 +182,16 @@ footer a{color:#ffd9d4}
 <section class="band" id="split"><div class="wrap">
   <h2>Split the bills</h2>
   <p class="muted" style="margin-top:0" id="smode">Connecting to the shared list…</p>
+  <div class="panel cv" id="convert" style="margin-bottom:22px">
+  <h3 style="margin-bottom:10px">Rp ⇄ RM converter</h3>
+  <div class="cvg">
+    <label for="cvi">Rupiah<input id="cvi" inputmode="numeric" autocomplete="off" placeholder="50,000"></label>
+    <span aria-hidden="true">⇄</span>
+    <label for="cvm">Ringgit<input id="cvm" inputmode="decimal" autocomplete="off" placeholder="11.36"></label>
+  </div>
+  <div class="cvq" id="cvq"><button type="button" data-v="10000">Rp10k</button><button type="button" data-v="25000">Rp25k</button><button type="button" data-v="50000">Rp50k</button><button type="button" data-v="100000">Rp100k</button><button type="button" data-v="250000">Rp250k</button><button type="button" data-v="1000000">Rp1 juta</button></div>
+  <div class="cvr"><label for="cvr">RM1 = Rp</label><input id="cvr" inputmode="numeric" autocomplete="off"><span>For quick checks only: set today's money-changer rate here. The shared balances below always use Rp4,400.</span></div>
+  </div>
   <div class="sgrid">
     <form class="panel" id="sform" autocomplete="off">
       <h3>Add an expense</h3>

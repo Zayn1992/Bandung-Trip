@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandung Highlands Escape</title>
+<meta name="claude:search" content="A mobile trip app for a five-day December trip from Jakarta to the Bandung highlands: volcano craters, the white crater lake, tea plantations, Lembang and one night in Jakarta. It has a day-by-day schedule with hanging times and a photo of each stop, a gallery, an elevation profile of the route, costs in rupiah and ringgit, a booking timeline, a tickable packing list, apps to install and halal food tips. It also has photo-spot and outfit ideas, and a bill splitter the two travellers share. It looks like a trail guide in deep crater-lake blue with a red accent.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14305a">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bandung Trip">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel guide for two friends and their followers
+   IDEA a park ranger's trail card: route profile, timed stops, kit list, rain plan
+   PICTURE elevation profile of the trip, Jakarta at sea level up to two volcano craters, with rain clouds
+   COLOUR deep crater-lake blue ground, misty sky blue, Merah Putih red accent, white
+   TYPE Archivo 800 display + Inter text
+   LAYOUT title over full-width profile; sticky tab row; days as hanging-time lists; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#111c2b,#e8eef6);--soft:light-dark(#4d5a6b,#a9b6c7);--tea:#14305a;--ice:light-dark(#1d64b0,#7fbef2);--icebg:light-dark(#eaf2fb,#132639);--red:light-dark(#d62f2f,#ff7a7a);--line:light-dark(#d6e0ec,#25374d);--card:light-dark(#f6f9fd,#101d2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+h3{font-size:20px}
+a{color:var(--ice)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--tea);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(36px,6vw,56px);font-weight:800}
+.hero p{margin:10px 0 0;color:#d5e3f3;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}
+.facts b{color:#ffd9d4;font-weight:600}
+.fig{position:relative;height:clamp(230px,32vw,330px);margin-top:18px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1200px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--icebg);outline:none}
+.days{display:grid;gap:22px}
+.day{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:16px 18px;background:var(--icebg);border-bottom:1px solid var(--line)}
+.dh small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
+.alt{font-family:Archivo,sans-serif;font-weight:800;color:var(--ice);white-space:nowrap;align-self:end}
+.sched{list-style:none;margin:0;padding:6px 18px 14px}
+.sched li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.sched li:last-child{border-bottom:0}
+.t{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;white-space:nowrap;width:4.6em}
+.sched p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--icebg);color:var(--ice);white-space:nowrap;margin-left:4px}
+.warn{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.note{margin:0 18px 16px;padding:12px 14px;border-left:4px solid var(--red);background:var(--bg);font-size:15px;border-radius:0 8px 8px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.panel ul{margin:8px 0 0;padding-left:20px}
+.panel li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0;font-size:17px}
+.scroll{overflow-x:auto}
+.total{display:flex;flex-wrap:wrap;gap:10px 30px;margin:0 0 16px}
+.total div b{display:block;font-family:Archivo,sans-serif;font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--ice);line-height:1.1}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .when{font-family:Archivo,sans-serif;font-weight:800;color:var(--ice)}
+.tl .now .when{color:var(--red)}
+.tl p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.pack{columns:2 260px;column-gap:28px}
+.pk{break-inside:avoid;margin-bottom:18px}
+.pk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.pk input{width:20px;height:20px;margin-top:2px;accent-color:#1d64b0;flex:none}
+.pk input:checked+span{text-decoration:line-through;color:var(--soft)}
+.btn{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--ice)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.app{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.app b{font-family:Archivo,sans-serif;font-size:18px}
+.app p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.pf,.gf{margin:10px 0 0}
+.pf img,.gf img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--icebg)}
+.pf{max-width:520px}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;color:var(--soft);margin-top:5px}
+figcaption a{color:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.gf figcaption span{font-weight:600;color:var(--ink);font-size:15px}
+.muted{color:var(--soft);font-size:14px}
+footer{background:var(--tea);color:#d5e3f3;font-size:14px}
+footer a{color:#ffd9d4}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.fl{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+#sform input:not([type=checkbox]),#sform select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#sform input:focus-visible,#sform select:focus-visible{outline:3px solid var(--ice)}
+#sform .row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+.chips input{width:18px;height:18px;accent-color:#1d64b0}
+.btn.pri{margin-top:16px;background:var(--tea);color:#fff;border-color:var(--tea);width:100%}
+.sb{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;margin:10px 0 14px}
+.sb .bar{height:10px;border-radius:5px;background:var(--icebg);position:relative;overflow:hidden}
+.sb .bar i{position:absolute;top:0;bottom:0}
+.sb .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.settle{margin:0 0 14px;padding-left:20px}.settle li{margin:4px 0}
+.sdel{border:0;background:none;color:var(--red);font:600 14px Inter,sans-serif;min-height:36px;cursor:pointer}
+@media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}.stack td:empty{display:none}}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.shot .in{padding:14px 16px 16px}
+.shot h3{margin-bottom:2px}.shot .when{font-size:14px;color:var(--soft);margin:0 0 10px}
+.shot dl{margin:0;display:grid;gap:8px}.shot dt{font-size:13px;font-weight:700;color:var(--ice)}.shot dd{margin:0;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}.sw span{display:flex;align-items:center;gap:6px;font-size:14px}
+.sw i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.ill{background:var(--icebg)}.ill svg{display:block;width:100%;height:auto;aspect-ratio:9/5}
+.ai{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.ai summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ice);min-height:36px;display:flex;align-items:center}.ai p{font-size:14px;color:var(--soft);margin:4px 0 8px}
+.cv{background:var(--icebg);border-bottom:1px solid var(--line)}
+.cvg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;max-width:720px}
+.cvg label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.cvg input{font:600 20px Inter,sans-serif;padding:10px 12px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+.cvg input:focus-visible,.cvr input:focus-visible{outline:3px solid var(--ice);outline-offset:1px}
+.cvg span{font:800 22px Archivo,sans-serif;color:var(--ice);padding-bottom:10px}
+.cvq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cvq button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.cvr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:14px;color:var(--soft)}
+.cvr input{font:16px Inter,sans-serif;width:7em;padding:6px 8px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:420px){.cvg{grid-template-columns:minmax(0,1fr)}.cvg span{display:none}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}.t{font-size:16px;width:auto}.sched li,.tl li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#trail{transition:stroke-dashoffset 2.2s ease-out}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1>Bandung Highlands Escape</h1>
+    <p>Five days, two volcano craters and a lot of tea. Whoosh high-speed train from Jakarta up to Bandung, then Tangkuban Perahu and Lembang, Kawah Putih's milky crater lake and the Ciwidey tea hills, the spots Malaysian TikTok keeps posting. Nature goes in the mornings before the rain, and the last day is an easy airport train. Built for 2 guys flying in from KL.</p>
+    <div class="facts"><span><b>Land CGK</b> Thu 17 Dec, 10:20</span><span><b>Fly home</b> Mon 21 Dec, 19:55</span><span><b>Highest point</b> about 2,430 m</span><span><b>Budget</b> about RM1,200 each on the ground</span></div>
+    <div class="fig" id="prof"><svg id="psvg" role="img" aria-label="Elevation profile of the trip: Jakarta near sea level, Bandung 770 m, Tangkuban Perahu 1,830 m, Kawah Putih 2,430 m, back down to Jakarta"></svg></div>
+  </div>
+</header>
+
+<nav><div class="scroll"><a href="#convert">Rp ⇄ RM</a><a href="#plan">Day by day</a><a href="#photos">Gallery</a><a href="#shots">Photo &amp; OOTD</a><a href="#costs">Costs</a><a href="#split">Split bills</a><a href="#book">Booking</a><a href="#pack">Packing</a><a href="#apps">Apps</a><a href="#food">Halal food</a><a href="#tips">Before you fly</a><a href="#plan-b">More TikTok spots</a></div></nav>
+
+<section class="band cv" id="convert" style="padding-block:20px"><div class="wrap">
+  <h3 style="margin-bottom:10px">Rp ⇄ RM converter</h3>
+  <div class="cvg">
+    <label for="cvi">Rupiah<input id="cvi" inputmode="numeric" autocomplete="off" placeholder="50,000"></label>
+    <span aria-hidden="true">⇄</span>
+    <label for="cvm">Ringgit<input id="cvm" inputmode="decimal" autocomplete="off" placeholder="11.36"></label>
+  </div>
+  <div class="cvq" id="cvq"><button type="button" data-v="10000">Rp10k</button><button type="button" data-v="25000">Rp25k</button><button type="button" data-v="50000">Rp50k</button><button type="button" data-v="100000">Rp100k</button><button type="button" data-v="250000">Rp250k</button><button type="button" data-v="1000000">Rp1 juta</button></div>
+  <div class="cvr"><label for="cvr">RM1 = Rp</label><input id="cvr" inputmode="numeric" autocomplete="off"><span>Change this to today's rate from your bank or money changer. It's saved on this phone.</span></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>Day by day</h2>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section class="band" id="photos"><div class="wrap">
+  <h2>What each place looks like</h2>
+  <p class="muted" style="margin-top:0">Photos from Wikimedia Commons under free licences. Tap a credit to see the original. In December expect cloud and mist on the craters, so go early.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="shots"><div class="wrap">
+  <h2>Photo spots and OOTD</h2>
+  <p class="muted" style="margin-top:0">The shot to get at each stop, how to set up the phone, and what the two of you wear so the photos look planned. Each card shows the real spot with the pose sketched in, in that day's colours. Open AI photo prompt and paste it into Gemini or ChatGPT for a realistic preview. Swatches show one colour per person.</p>
+  <div class="shots" id="slist2"></div>
+</div></section>
+
+<section class="band" id="costs" style="background:var(--icebg)"><div class="wrap">
+  <h2>What it costs, per person</h2>
+  <div class="total"><div><b id="totM"></b>ringgit each on the ground</div><div><b id="totC"></b>rupiah to spend in Indonesia</div></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th class="n">Rp</th><th class="n">RM</th></tr></thead>
+    <tbody id="cbody"></tbody>
+    <tfoot><tr><td>On the ground in Indonesia</td><td class="n" id="totC2"></td><td class="n" id="totM2"></td></tr><tr><td>Return flight KL ⇄ Jakarta</td><td class="n">–</td><td class="n">your fare</td></tr></tfoot>
+  </table></div>
+  <p class="muted">Rooms priced as one twin room shared by two. Ringgit at about RM1 to Rp4,400 (December 2026); check the rate before you go. Shopping at Pasar Baru is not included. Ticket prices are from official and booking listings and can rise on weekends and school holidays.</p>
+</div></section>
+
+<section class="band" id="split"><div class="wrap">
+  <h2>Split the bills</h2>
+  <p class="muted" style="margin-top:0" id="smode">Connecting to the shared list…</p>
+  <div class="sgrid">
+    <form class="panel" id="sform" autocomplete="off">
+      <h3>Add an expense</h3>
+      <label class="fl" for="sdesc">What for</label>
+      <input id="sdesc" required maxlength="60" placeholder="Dinner at Braga">
+      <div class="row2">
+        <div><label class="fl" for="samt">Amount</label><input id="samt" required type="number" min="0.01" step="any" inputmode="decimal" placeholder="250000"></div>
+        <div><label class="fl" for="scur">Currency</label><select id="scur"><option value="IDR">Rp IDR</option><option value="MYR">RM</option></select></div>
+      </div>
+      <label class="fl" for="sby">Paid by</label>
+      <select id="sby"></select>
+      <div class="fl">Split between</div>
+      <div class="chips" id="samong"></div>
+      <button class="btn pri" type="submit" id="sadd">Add expense</button>
+      <p class="muted" id="serr" role="status"></p>
+    </form>
+    <div class="panel">
+      <h3>Who owes who</h3>
+      <div id="sbal"></div>
+      <ol class="settle" id="ssettle"></ol>
+      <button class="btn" type="button" id="scopy">Copy summary for WhatsApp</button>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">All expenses</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Paid by</th><th>Split</th><th class="n">Amount</th><th class="n">RM</th><th></th></tr></thead><tbody id="slist"></tbody></table></div>
+  <p class="muted">Rupiah is converted at RM1 to Rp4,400. Balances are in ringgit.</p>
+</div></section>
+
+<section class="band" id="book"><div class="wrap">
+  <h2>Booking timeline</h2>
+  <p class="muted" style="margin-top:0">The trip is only days away and Indonesian school holidays start the same weekend, so the first block is urgent.</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="pack" style="background:var(--icebg)"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2>Packing list</h2><button class="btn" id="reset" type="button">Clear ticks</button></div>
+  <p class="muted" style="margin-top:0">Jakarta is a humid 25 to 32°C. Bandung city is 18 to 28°C, Lembang 15 to 24°C, and Kawah Putih at 2,430 m can feel like 10°C in the wind and rain. Expect a downpour most afternoons. Your ticks are saved on this phone.</p>
+  <div class="pack" id="plist"></div>
+</div></section>
+
+<section class="band" id="apps"><div class="wrap">
+  <h2>Set up before leaving KL</h2>
+  <div class="apps" id="alist"></div>
+</div></section>
+
+<section class="band" id="food" style="background:var(--icebg)"><div class="wrap grid2">
+  <div class="panel"><h3>Halal food made easy</h3><ul>
+    <li>West Java is overwhelmingly Muslim, so almost every warung and restaurant is halal. In malls, look for the green <b>Halal MUI</b> logo; skip places marked <b>non-halal</b> or selling <b>babi</b>.</li>
+    <li>Try <b>sate maranggi</b> (sweet beef satay), <b>mie kocok</b> (beef noodle soup), <b>batagor</b> (fried fish dumplings in peanut sauce), <b>nasi timbel</b> and <b>surabi</b> pancakes.</li>
+    <li>Sundanese meals come with free <b>lalapan</b> (raw vegetables) and sambal. Order a bit at a time: many places charge per piece you take.</li>
+    <li>In Jakarta, <b>Nasi Goreng Kambing Kebon Sirih</b> and the night stalls on Jalan Sabang are a 10-minute walk from the Thamrin hotels.</li>
+    <li>Food in Bandung is cheap: Rp 25,000 to 60,000 (RM6 to RM14) for a full meal at a warung.</li>
+  </ul></div>
+  <div class="panel"><h3>Prayer and rain</h3><ul>
+    <li><b>Friday 18 Dec</b>: the plan breaks at 11:45 for Jumaat prayer in Lembang. Tell your driver the day before.</li>
+    <li>Every attraction, mall and petrol station has a <b>musholla</b>. Search "masjid" in Google Maps for the nearest mosque.</li>
+    <li>Rain in December usually comes after 13:00 and can be very heavy. That is why every crater is a morning visit.</li>
+    <li>Crater areas close in bad weather or when gas levels rise. Check with your driver at breakfast; the backup is always a covered spot nearby.</li>
+    <li>At Kawah Putih the sulphur smell is strong. Stay about 15 to 20 minutes by the water and wear the masks sold at the gate.</li>
+  </ul></div>
+</div></section>
+
+<section class="band" id="tips"><div class="wrap grid2">
+  <div class="panel"><h3>Getting around</h3><ul>
+    <li><b>Whoosh</b> (Halim ⇄ Padalarang about 30 min) is the fast way. Your Whoosh ticket includes the free <b>feeder train</b> between Padalarang and Bandung station, about 20 minutes.</li>
+    <li>Use <b>Grab or Gojek</b> for cars in Jakarta and Bandung. Pick "GrabCar" or "GoCar" for two people with luggage.</li>
+    <li>For Lembang and Ciwidey, hire a <b>car with driver</b> for the whole day. Hills, rain and weekend traffic make app rides there unreliable.</li>
+    <li>Weekend traffic to Lembang and Ciwidey is heavy. Leaving before 06:30 saves hours.</li>
+  </ul></div>
+  <div class="panel"><h3>Check before you fly</h3><ul>
+    <li>Malaysians get <b>visa-free entry for 30 days</b> (ASEAN). Your passport needs at least 6 months' validity.</li>
+    <li>Fill in the <b>All Indonesia</b> arrival card (immigration, customs and health in one) online within 3 days before landing, at allindonesia.imigrasi.go.id, and keep the QR code.</li>
+    <li>Check which CGK terminal your flights use. The free Skytrain links Terminals 1, 2 and 3 and the airport train station.</li>
+    <li>Emergency numbers: police 110, ambulance 118 or 119, general emergency 112.</li>
+  </ul></div>
+</div></section>
+
+<section class="band" id="plan-b" style="background:var(--icebg)"><div class="wrap">
+  <h2>Other TikTok favourites</h2>
+  <div class="grid2">
+    <div class="panel"><h3>The Great Asia Africa, Lembang</h3>
+      <p>Seven themed "countries" on one hillside, from a Japanese street to an Indian palace. Great rain backup on day 2 since parts are covered. Entry is about Rp 60,000. Swap it in for the Farmhouse if you prefer.</p>
+      <figure class="gf" id="xfig"></figure></div>
+    <div class="panel"><h3>Tebing Keraton, Dago</h3>
+      <p>The sunrise cliff above a sea of mist and pine forest, 30 minutes from the city. Worth the 04:30 alarm on day 4 only if the sky is clear the night before. Small entry fee; wear shoes with grip as the path gets muddy.</p>
+      <figure class="gf" id="sfig"></figure></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Prices and hours checked December 2026. Kawah Putih foreign ticket Rp 100,000 plus Rp 15,000 shuttle; Whoosh Halim to Bandung from Rp 250,000 in Premium Economy. Volcano areas close at short notice: check with your driver on the day. Sources: <a href="https://my.trip.com/guide/transport/whoosh-high-speed-rail.html">Whoosh guide for Malaysians</a>, <a href="https://www.cnbcindonesia.com/news/20260203142835-4-707776/tiket-whoosh-didiskon-gede-lagi-tarif-jakarta-bandung-cuma-segini">Whoosh fares</a>, <a href="https://shashatour-id.pages.dev/en/blog/kawah-putih-ciwidey-travel-guide/">Kawah Putih guide</a>, <a href="https://www.metrotvnews.com/read/NLMC8nyv-liburan-ke-lembang-ini-7-destinasi-wisata-hits-2026-beserta-harga-tiketnya">Lembang prices 2026</a>, <a href="https://www.klook.com/activity/9476-private-car-charter-bandung/">Bandung car charter</a>.</div></footer>
+
+<script>
+{
+const days=[
+ {d:"Day 1 · Thu 17 Dec",h:"Land in Jakarta, Whoosh up to Bandung",alt:"10 → 770 m",items:[
+  ["10:20","Land at Jakarta Soekarno-Hatta (CGK)","Show your All Indonesia QR at immigration. Bags and immigration take about an hour. Buy a local SIM or turn on your eSIM.","","cgk"],
+  ["11:30","GrabCar to Halim Whoosh station","About 45 to 75 minutes on the toll road. Book from the official Grab pickup point.","Rp 250k a car"],
+  ["12:45","Halal lunch at Halim station","Food court and cafés inside the station. Pray Zuhur at the station musholla.","","halim"],
+  ["13:30","Whoosh to Padalarang","About 30 minutes at up to 350 km/h. Book a fixed seat in Premium Economy.","Rp 250k","whoosh"],
+  ["14:15","Free feeder train to Bandung station","Included with your Whoosh ticket. Board at Padalarang on the connecting platform; about 20 minutes.","free","padalarang"],
+  ["15:00","Grab to your hotel","Stay around Braga or Asia Afrika: central, walkable, halfway between Lembang and Ciwidey.",""],
+  ["16:30","Masjid Raya Bandung and Alun-alun","The grand mosque on the city square. Climb a minaret for the view if it's open, then walk Jalan Asia Afrika.","","masjidraya"],
+  ["19:00","Braga at night, halal dinner","The old Dutch shopping street. Try mie kocok or sate maranggi nearby.","","braga"]],
+  note:"If your flight is late, skip lunch at Halim and take the next Whoosh: trains run about every 30 to 60 minutes. Change the seat in the app."},
+ {d:"Day 2 · Fri 18 Dec",h:"Tangkuban Perahu and Lembang",alt:"770 → 1,830 m",items:[
+  ["06:30","Driver picks you up","About an hour north. Going early beats the mist that rolls in by late morning.",""],
+  ["07:30","Tangkuban Perahu, Kawah Ratu","The 'upturned boat' volcano. Walk the rim of the huge steaming crater. Foreigners pay a higher ticket.","about Rp 200k","tangkuban"],
+  ["08:45","Kawah Domas walk (optional)","A short trail down to bubbling hot pools where you can boil an egg. Hire a licensed guide at the gate.","guide extra","kawahdomas"],
+  ["10:00","Orchid Forest Cikole","Pine forest with a long hanging bridge and orchid houses. Very photogenic in the mist.","about Rp 50k","orchid"],
+  ["11:45","Jumaat prayer in Lembang","Your driver will take you to a masjid in Lembang town.","",""],
+  ["13:00","Lunch at Floating Market Lembang","Food boats on a lake: bakso, sate, surabi. Entry includes a drink voucher.","Rp 35k","floating"],
+  ["14:30","Farmhouse Susu Lembang","The Hobbit-house and European-village spot all over Malaysian TikTok. Fresh milk and costume photos. Mostly outdoors, so bring the umbrella.","Rp 75k",""],
+  ["16:30","Early dinner at Dusun Bambu","Sundanese food in bamboo huts over a lake, in the hills west of Lembang.","","dusun"],
+  ["18:30","Drive back to Bandung","Friday evening traffic down from Lembang is slow. Allow 1 to 1.5 hours.",""]],
+  note:"Rain plan: if it pours after lunch, swap the Farmhouse for The Great Asia Africa, which has covered sections. If the crater is shut for gas, go straight to Orchid Forest."},
+ {d:"Day 3 · Sat 19 Dec",h:"Kawah Putih and the Ciwidey tea hills",alt:"770 → 2,430 m",items:[
+  ["05:30","Driver picks you up","About 2 hours south. Saturday crowds start by 09:00, and the crater is clearest early.",""],
+  ["07:30","Kawah Putih","The milky turquoise crater lake. Take the shuttle up from the car park. Stay 15 to 20 minutes by the water because of the sulphur.","Rp 115k","kawahputih"],
+  ["09:15","Ranca Upas deer park","Feed the deer a few minutes down the road from Kawah Putih.","about Rp 30k","rancaupas"],
+  ["10:00","Rancabali tea plantation","Rolling tea hills on both sides of the road. Ask the driver to stop for photos.","free","tea"],
+  ["10:45","Situ Patenggang","A lake inside the tea estate. Take a boat to Batu Cinta, the 'love rock' island.","about Rp 60k","patenggang"],
+  ["12:30","Lunch and Zuhur","Sundanese set meals around the lake, or the Glamping Lakeside café for the view.",""],
+  ["13:30","Kawah Rengganis hot spring river","Sit in a warm natural stream; good even in the rain. Bring a change of clothes.","about Rp 30k","rengganis"],
+  ["15:00","Strawberry picking on the way back","Ciwidey is famous for it. Pay by the kilo.","Rp 35k a kg","strawberry"],
+  ["17:30","Back in Bandung, easy evening","Dinner near the hotel. Pack tonight for tomorrow's check-out.",""]],
+  note:"This is the coldest day. Wear a jacket and closed shoes. If heavy rain closes the crater, do the hot spring first and come back an hour later."},
+ {d:"Day 4 · Sun 20 Dec",h:"Shopping, then Whoosh back to Jakarta",alt:"770 → 10 m",items:[
+  ["04:30","Sunrise at Tebing Keraton (optional)","Only if the sky is clear. Back for breakfast by 07:30.","","keraton"],
+  ["09:00","Check out and shop","Pasar Baru Trade Center for kain, tudung, telekung and kerepek; or Rumah Mode factory outlet on Jalan Setiabudi. Leave bags at the hotel.","","pasarbaru"],
+  ["12:00","Halal lunch","Batagor and mie kocok are Bandung classics.","","batagor"],
+  ["13:30","Grab to Bandung station, feeder to Padalarang","Or Grab straight to Padalarang Whoosh station, about 40 minutes.",""],
+  ["15:00","Whoosh to Halim","Sunday afternoon at the start of school holidays: book this train now.","Rp 250k","whoosh2"],
+  ["16:00","Grab to your Jakarta hotel","Stay near Thamrin or Sarinah. About 30 to 45 minutes.",""],
+  ["17:30","Monas at dusk","The National Monument and its park. The monument is closed on Mondays, so today is your only chance to go up.","","monas"],
+  ["19:30","Dinner on Jalan Sabang","Nasi goreng kambing Kebon Sirih, sate and martabak, all halal.","","maranggi"]],
+  note:"If the Whoosh seat you want is sold out, take an earlier train rather than a later one: tomorrow has a flight to catch."},
+ {d:"Day 5 · Mon 21 Dec",h:"Istiqlal, Kota Tua, airport train home",alt:"10 m",items:[
+  ["08:30","Check out, leave bags at the hotel","",""],
+  ["09:00","Istiqlal Mosque","The largest mosque in Southeast Asia, across from Monas. Free visitor tours run from the guest entrance.","free","istiqlal"],
+  ["10:30","Kota Tua, Fatahillah Square","The old Dutch Batavia square with the history museum. Coffee and photos.","","kotatua"],
+  ["12:30","Lunch, collect bags","Keep it close to the hotel.",""],
+  ["14:30","Airport train from BNI City station","About 50 minutes, runs every 30 minutes, no traffic. Grab can take 1 to 2 hours on a weekday afternoon.","about Rp 70k","airporttrain"],
+  ["15:45","At CGK, check in","Skytrain from the train station to your terminal. That leaves 4 hours before the flight.",""],
+  ["19:55","Fly home to KL","",""]],
+  note:"No driving into traffic today. If the morning runs late, drop Kota Tua and stay near the hotel: the airport train is the fixed point of the day."}
+];
+const C='https://commons.wikimedia.org/wiki/File:';
+const ph={
+cgk:["Soekarno-Hatta International Airport Terminal 3 front.JPG","Soekarno-Hatta Terminal 3","Gunawan Kartapranata, CC BY-SA 3.0",900,675],
+halim:["Halim High-speed Train Station 20240321.jpg","Halim Whoosh station","Rsa, CC BY-SA 3.0",900,469],
+whoosh:["Whoosh High-speed Train Approaching Padalarang.jpg","Whoosh arriving at Padalarang","NFarras, CC BY-SA 4.0",900,506],
+whoosh2:["Whoosh High-speed Train Approaching Padalarang.jpg","Whoosh high-speed train","NFarras, CC BY-SA 4.0",900,506],
+padalarang:["Padalarang HSR westbound platform 20240610 073908.jpg","Padalarang Whoosh platform","Swarabakti, CC BY-SA 4.0",900,506],
+masjidraya:["Masjid Raya Bandung menara dua sisi.jpg","Masjid Raya Bandung","Rhmtdns, CC BY-SA 4.0",900,675],
+braga:["Braga Street 2023.jpg","Jalan Braga","Mhatopzz, CC BY 4.0",900,674],
+tangkuban:["Panoramic View of Kawah Ratu Crater in Mt.Tangkuban Perahu.jpg","Kawah Ratu, Tangkuban Perahu","DimasSepur, CC BY-SA 4.0",900,386],
+tangkuban2:["Tangkuban Perahu Java59.jpg","Tangkuban Perahu crater rim","Arabsalam, CC BY-SA 4.0",900,675],
+kawahdomas:["Kawah Domas (26242988444).jpg","Kawah Domas hot pools","BxHxTxCx, CC BY-SA 2.0",900,602],
+orchid:["Taman Orchid Forest, Cikole, Lembang Bandung.jpg","Orchid Forest Cikole","OsamaAbdillah, CC BY-SA 4.0",900,600],
+floating:["Floating Market Lembang (27031698372).jpg","Floating Market Lembang","BxHxTxCx, CC BY-SA 2.0",900,602],
+dusun:["Dusun Bambu.jpg","Dusun Bambu","A1phys, CC BY-SA 4.0",900,675],
+kawahputih:["A view of Kawah Putih (White Crater Lake) - Bandung, Indonesia, 2022-04-22.jpg","Kawah Putih crater lake","Dave Is Killa, CC BY-SA 4.0",900,675],
+kawahputih2:["Kawah Putih Ciwidey.jpg","Kawah Putih shoreline","Abdurrozaqf, CC BY-SA 4.0",900,600],
+rancaupas:["Penangkaran Rusa Ranca Upas, Kampung Cai, Kabupaten Bandung, Jawa Barat, Indonesia (2).jpg","Ranca Upas deer park","Reizka Dwidianto, CC BY-SA 4.0",900,600],
+tea:["Perkebunan Teh Rancabali.jpg","Rancabali tea plantation","Kerildoank, CC BY-SA 4.0",900,600],
+tea2:["Kebun teh rancabali.jpg","Tea hills of Ciwidey","Arief Rachman Muharam, CC BY-SA 4.0",900,564],
+patenggang:["Boats at Situ Patenggang Lake, 2014-08-21.jpg","Boats on Situ Patenggang","Crisco 1492, CC BY-SA 4.0",900,557],
+rengganis:["Kawah Rengganis.jpg","Kawah Rengganis hot spring","Yudi Zakaria, CC BY-SA 4.0",900,675],
+strawberry:["Strawberry farm, Ciwidey, Bandung, 2014-08-21.jpg","Strawberry farm, Ciwidey","Crisco 1492, CC BY-SA 4.0",900,506],
+keraton:["Tebing Keraton 05.jpg","Tebing Keraton","Cep Budhi Darma, CC BY-SA 4.0",900,520],
+pasarbaru:["Pasar Baru, Otista, Kota Bandung - panoramio.jpg","Pasar Baru, Bandung","Devitapra, CC BY-SA 3.0",900,675],
+batagor:["Batagor dan Bumbu Kacang.jpg","Batagor with peanut sauce","Ignatiaadela, CC BY-SA 4.0",900,900],
+miekocok:["Mie Kocok Bandung.jpg","Mie kocok Bandung","Gunawan Kartapranata, CC BY-SA 3.0",900,725],
+maranggi:["Sate Maranggi 2.jpg","Sate maranggi","Gunawan Kartapranata, CC BY-SA 4.0",900,506],
+monas:["Monumen Nasional, Jakarta, Indonesia.jpg","Monas, Jakarta","Ramayoni, CC BY-SA 4.0",900,509],
+istiqlal:["Masjid Istiqlal Jakarta.jpg","Istiqlal Mosque","AR El Syarif, CC BY-SA 4.0",900,601],
+kotatua:["Batavia Fatahillah Square, Kota Tua Jakarta 01.jpg","Fatahillah Square, Kota Tua","Aisha Tanduk, CC BY-SA 4.0",900,678],
+airporttrain:["Soekarno-Hatta Airport Rail Link train interior.jpg","Airport train to CGK","Christophe95, CC BY-SA 4.0",900,675],
+gedungsate:["Gedung Sate Oktober 2024 - Rahmatdenas.jpg","Gedung Sate, Bandung","Rahmatdenas, CC BY-SA 4.0",900,675],
+asiaafrica:["The Great Asia Africa Lembang, Bandung.jpg","The Great Asia Africa","Lia Nurmala, CC BY-SA 4.0",900,506]};
+const src=k=>`${k==='whoosh2'?'whoosh':k}.jpg`;
+const fig=(k,cls)=>`<figure class="${cls}"><img src="${src(k)}" alt="${ph[k][1]}" width="${ph[k][3]}" height="${ph[k][4]}" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption><span>${ph[k][1]}</span><a href="${C+encodeURIComponent(ph[k][0].replace(/ /g,'_'))}" target="_blank" rel="noopener">${ph[k][2]}</a></figcaption></figure>`;
+const pl_=k=>fig(k,'pf');
+document.getElementById('days').innerHTML=days.map(x=>`<article class="day"><div class="dh"><div><small>${x.d}</small><h3>${x.h}</h3></div><span class="alt">${x.alt}</span></div><ol class="sched">${x.items.map(i=>`<li><span class="t">${i[0]}</span><div><b>${i[1]}</b>${i[3]?` <span class="tag${i[3]==='guide extra'?' warn':''}">${i[3]}</span>`:''}${i[2]?`<p>${i[2]}</p>`:''}${i[4]?pl_(i[4]):''}</div></li>`).join('')}</ol>${x.note?`<p class="note">${x.note}</p>`:''}</article>`).join('');
+
+const gk=['kawahputih','kawahputih2','tangkuban2','tea2','patenggang','rengganis','orchid','floating','keraton','gedungsate','braga','miekocok','istiqlal','kotatua'];
+document.getElementById('gal').innerHTML=gk.map(k=>fig(k,'gf')).join('');
+document.getElementById('xfig').outerHTML=fig('asiaafrica','gf');document.getElementById('sfig').outerHTML=fig('keraton','gf');
+
+const R=4400;
+const costs=[["GrabCar CGK → Halim (Rp 250k, shared by 2)",125000],["Whoosh Premium Economy, Jakarta ⇄ Bandung, with free feeder train",500000],["Car with driver, days 2 and 3, fuel, tolls and parking (about Rp 2m shared by 2)",1000000],["Tangkuban Perahu foreign ticket",200000],["Orchid Forest, Floating Market, Farmhouse, Dusun Bambu",190000],["Kawah Putih ticket and shuttle",115000],["Ranca Upas, Situ Patenggang boat, Rengganis, strawberries",160000],["Grab rides in Bandung and Jakarta",150000],["Airport train BNI City → CGK",70000],["Bandung hotel, 3 nights in a twin room (about Rp 650k a night)",975000],["Jakarta hotel, 1 night near Thamrin (about Rp 900k)",450000],["Food, 5 days",1000000],["eSIM or local SIM, 5 days",100000],["Tips for driver, ponchos, masks, small fees",150000]];
+const tot=costs.reduce((a,c)=>a+c[1],0);
+const f=n=>n.toLocaleString('en-MY',{maximumFractionDigits:0});
+document.getElementById('cbody').innerHTML=costs.map(c=>`<tr><td>${c[0]}</td><td class="n">${f(c[1])}</td><td class="n">${f(Math.round(c[1]/R))}</td></tr>`).join('');
+['totC','totC2'].forEach(i=>document.getElementById(i).textContent='Rp'+f(tot));
+const gM=Math.round(tot/R/10)*10;['totM','totM2'].forEach(i=>document.getElementById(i).textContent='RM'+f(gM));
+
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK="#e2b48c",HAIR="#1d1512",LEG="#1e2326";
+const person=(x,y,h,c,o={})=>{const r=h*.12,hx=x,hy=y-h+r,bw=h*.36,bt=y-h*.78,bb=y-h*.36,lw=h*.12;
+ let g=`<ellipse cx="${x}" cy="${y}" rx="${h*.24}" ry="${h*.04}" fill="#000" opacity=".18"/>`;
+ const st=o.walk?h*.07:0;
+ g+=`<rect x="${x-bw*.34-st}" y="${bb-2}" width="${lw}" height="${y-bb+2}" rx="${lw/2}" fill="${o.leg||LEG}"/><rect x="${x+bw*.34-lw+st}" y="${bb-2}" width="${lw}" height="${y-bb+2}" rx="${lw/2}" fill="${o.leg||LEG}"/>`;
+ g+=`<rect x="${x-bw*.62}" y="${bt+h*.04}" width="${h*.11}" height="${h*.34}" rx="${h*.05}" fill="${c}" filter="brightness(.85)"/><rect x="${x+bw*.62-h*.11}" y="${bt+h*.04}" width="${h*.11}" height="${h*.34}" rx="${h*.05}" fill="${c}"/>`;
+ g+=`<rect x="${x-bw/2}" y="${bt}" width="${bw}" height="${bb-bt+h*.04}" rx="${bw*.3}" fill="${c}"/><rect x="${x-bw/2}" y="${bt}" width="${bw}" height="${(bb-bt)*.5}" rx="${bw*.3}" fill="#fff" opacity=".12"/>`;
+ if(o.scarf)g+=`<rect x="${x-bw*.42}" y="${bt-h*.02}" width="${bw*.84}" height="${h*.08}" rx="${h*.04}" fill="${o.scarf}"/>`;
+ g+=`<circle cx="${hx}" cy="${hy}" r="${r}" fill="${o.back?HAIR:SK}"/>`;
+ if(!o.back)g+=`<circle cx="${hx-r*.35}" cy="${hy+r*.05}" r="${r*.11}" fill="#2a1d17"/><circle cx="${hx+r*.35}" cy="${hy+r*.05}" r="${r*.11}" fill="#2a1d17"/>`;
+ if(o.panda)g+=`<circle cx="${hx-r*.85}" cy="${hy-r*.85}" r="${r*.42}" fill="#111"/><circle cx="${hx+r*.85}" cy="${hy-r*.85}" r="${r*.42}" fill="#111"/><path d="M${hx-r*1.08} ${hy-r*.1} a${r*1.08} ${r*1.08} 0 0 1 ${r*2.16} 0z" fill="#f6f6f6"/>`;
+ else if(o.beanie)g+=`<path d="M${hx-r*1.06} ${hy-r*.05} a${r*1.06} ${r*1.08} 0 0 1 ${r*2.12} 0z" fill="${o.beanie}"/><rect x="${hx-r*1.1}" y="${hy-r*.2}" width="${r*2.2}" height="${r*.34}" rx="${r*.17}" fill="${o.beanie}" filter="brightness(.8)"/>`;
+ if(o.shades&&!o.back)g+=`<rect x="${hx-r*.72}" y="${hy-r*.12}" width="${r*1.44}" height="${r*.34}" rx="${r*.15}" fill="#111"/>`;
+ return g};
+const P=(Array.isArray(window.TRAVELLERS)&&window.TRAVELLERS.length===2?window.TRAVELLERS:["Zaini","Irfan"]).map(n=>String(n).slice(0,20));
+const figs=(o,c)=>c.map((col,i)=>person(o.x+i*o.g,o.y-(o.dy||0)*i,o.h-(o.dh||0)*i,col,o.opt||{})).join('');
+const comp=(x)=>`<svg viewBox="0 0 360 200" role="img" aria-label="Real photo with the pose sketched in" preserveAspectRatio="xMidYMid slice"><image href="${x.ph}.jpg" x="0" y="0" width="360" height="200" preserveAspectRatio="xMidYMid slice"/><defs><linearGradient id="fd${x.ph}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs><rect y="130" width="360" height="70" fill="url(#fd${x.ph})"/>${figs(x.p,x.sw)}</svg>`;
+const aip=x=>`Photorealistic travel photo at ${x.t}, West Java, Indonesia, in December rainy season with soft cloudy light. Two young Malaysian Muslim men in their 30s. ${x.shot} Outfits: ${x.ootd} Natural light, sharp detail, shot on a smartphone, Instagram travel style, 4:5 portrait.`;
+const shots=[
+ {t:"Kawah Putih crater lake",ph:"kawahputih",w:"Day 3, 07:30 before the mist and the crowds",p:{x:150,g:46,y:194,h:66,opt:{back:true}},sw:["#1b1b1b","#7a1f2b"],shot:"Both of you standing on the pale shore, backs to camera, looking across the milky turquoise water. Then a close shot facing the camera with the dead trees behind you.",cam:"Shoot from a few steps higher so the whole lake curve fits. Drag exposure down a little; the white sand and water blow out easily. Leave the masks off only for the photo.",ootd:"Dark, solid colours pop against the white crater: black and deep maroon jackets, black trousers. Avoid white, cream and turquoise; you disappear into the lake."},
+ {t:"Tangkuban Perahu crater rim",ph:"tangkuban",w:"Day 2, 07:30 to 08:30",p:{x:160,g:34,y:192,h:46,opt:{}},sw:["#e0a21a","#1d4f8f"],shot:"The two of you small at the railing with the huge grey crater filling the frame. Second shot: a walking shot along the rim path.",cam:"Use 0.5x ultra-wide to fit the whole crater, standing back from the railing. Turn on grid lines and keep the rim level.",ootd:"One warm colour, one cool: mustard and cobalt windbreakers or jackets so you stand out against grey ash. Dark jeans, sneakers with grip."},
+ {t:"Rancabali tea hills",ph:"tea",w:"Day 3, about 10:00",p:{x:130,g:70,y:196,h:64,dy:8,dh:8,opt:{walk:true}},sw:["#f2ede3","#c8553d"],shot:"Walking towards the camera between two rows of tea bushes, one slightly behind the other. Then crouch so the tea rows lead the eye to the hills.",cam:"Shoot low, with the phone near bush height, so the rows become lines. Use 1x and a slight angle; burst mode for the walking shot.",ootd:"Cream or white shirt and a terracotta overshirt: warm tones look great on all that green. Light chinos, white sneakers. A bucket hat for the TikTok look."},
+ {t:"Situ Patenggang boats",ph:"patenggang",w:"Day 3, about 10:45",p:{x:200,g:40,y:196,h:56,opt:{back:true}},sw:["#24405a","#d9c7a6"],shot:"Sitting at the front of the wooden boat heading to Batu Cinta, with the lake and tea hills ahead. Then both of you on the jetty with the colourful boats behind.",cam:"Sit at the back of the boat and shoot forward over your friend's shoulder. Keep the horizon straight; lakes show any tilt.",ootd:"Navy and sand: denim or navy jacket for one, a beige jacket for the other. Calm colours suit the misty lake."},
+ {t:"Orchid Forest Cikole bridge",ph:"orchid",w:"Day 2, about 10:00",p:{x:150,g:44,y:194,h:58,opt:{walk:true,back:true}},sw:["#5d6b3c","#b08550"],shot:"Mid-crossing on the hanging bridge between the pines, one looking back over his shoulder. Then a portrait under the orchid arches.",cam:"Stand at one end of the bridge and use 2x zoom so the pines stack up behind. In mist, tap to focus on the person, not the trees.",ootd:"Earth tones for the forest: olive and camel jackets, dark trousers, boots or trail shoes. Bring a cap in case of drizzle."},
+ {t:"Tebing Keraton sunrise",ph:"keraton",w:"Day 4, 05:15 to 06:00 if the sky is clear",p:{x:180,g:40,y:196,h:56,opt:{back:true}},sw:["#1b1b1b","#2b2b2b"],shot:"Silhouettes: both of you standing on the cliff edge (behind the fence) with the sun coming up over the misty valley.",cam:"Tap on the bright sky so the people go dark. Shoot in portrait for the misty layers. Arrive by 05:15; the best colour lasts 10 minutes.",ootd:"Anything dark works for silhouettes. Bring a warm hoodie: it is about 16°C up there before sunrise."},
+ {t:"Jalan Braga at night",ph:"braga",w:"Day 1, from 19:00",p:{x:150,g:46,y:194,h:66,opt:{}},sw:["#7a3b1d","#1f3d6b"],shot:"Walking side by side down the street under the old Dutch shopfronts and street lamps. Then a seated shot at a pavement café.",cam:"Night mode on and hold still for 2 to 3 seconds. Stand in the middle of the pavement and use 2x zoom so the street lights blur behind you.",ootd:"Matching batik: brown and indigo batik shirts with dark chinos. Buy them at Pasar Baru on day 4 if you don't have any, and save this shot for that evening instead."},
+ {t:"Istiqlal Mosque",ph:"istiqlal",w:"Day 5, 09:00",p:{x:150,g:46,y:194,h:66,opt:{}},sw:["#f4f4f4","#e8e1d3"],shot:"Standing on the courtyard with the great dome behind, then a calm shot in the long colonnades.",cam:"Use 0.5x to get the whole dome. Ask the guide where photos are allowed inside; no photos of people praying.",ootd:"Smart and modest: white and off-white kurta or long-sleeve shirts with dark trousers. Covers knees and arms for the mosque, and still fine for the flight."},
+ {t:"Whoosh platform",ph:"whoosh",w:"Day 1, Halim or Padalarang",p:{x:250,g:40,y:194,h:62,opt:{}},sw:["#1b1b1b","#7a1f2b"],shot:"Standing on the platform as the white-and-red train slides in behind you. Then a selfie in your seats with the speed screen showing 350 km/h.",cam:"Use burst mode when the train arrives; it is fast. Stand well behind the yellow line and stay out of the staff's way.",ootd:"Travel day: same dark jackets as Kawah Putih, so you only pack two jackets for the trip."}
+];
+document.getElementById('slist2').innerHTML=shots.map(x=>{const s=x.sw.map((c,i)=>[P[i],c]);return `<article class="shot"><div class="ill">${comp(x)}</div><div class="in"><h3>${x.t}</h3><p class="when">${x.w}</p><dl><dt>The shot</dt><dd>${x.shot}</dd><dt>Camera</dt><dd>${x.cam}</dd><dt>OOTD</dt><dd>${x.ootd}</dd></dl><details class="ai"><summary>AI photo prompt</summary><p>${aip(x)}</p><button class="btn aicp" type="button">Copy prompt</button></details><div class="sw">${s.map(c=>`<span><i style="background:${c[1]}"></i>${esc(c[0])}</span>`).join('')}</div></div></article>`}).join('');
+document.getElementById('slist2').addEventListener('click',async e=>{const b=e.target.closest('.aicp');if(!b)return;const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){b.textContent='Long-press the text to copy'}setTimeout(()=>b.textContent='Copy prompt',2500)});
+
+const tl=[["Now","Book trains, hotels and driver",["Whoosh both ways on the Whoosh app, Traveloka or tiket.com: Thu 17 Dec Halim → Padalarang about 13:30, Sun 20 Dec Padalarang → Halim about 15:00. Sunday sells out first.","Hotels: 3 nights in Bandung (Braga or Asia Afrika area), 1 night in Jakarta near Thamrin.","Car with driver for Fri 18 and Sat 19 Dec on Klook or Traveloka, or a WhatsApp driver from a friend's recommendation. Confirm 06:30 and 05:30 pickups, and that Ciwidey is included."]],
+["By 12 Dec","Money, data, insurance",["Travel insurance for both of you.","Buy an Indonesia eSIM, or turn on roaming with your Malaysian telco.","Check your e-wallet can scan QRIS (Touch 'n Go eWallet and Maybank MAE can). Order a Wise or BigPay card as backup."]],
+["14 to 16 Dec","Arrival card",["Fill in the All Indonesia arrival card for each of you on the official site, no earlier than 3 days before landing. Screenshot the QR."]],
+["16 Dec","Final checks",["Check the Bandung forecast and crater status. Message the driver to confirm.","Change about Rp 1 million each into cash in KL for warungs, parking and tips."]],
+["20 Dec","Online check-in",["Check in for the 19:55 flight home and note the CGK terminal."]]];
+document.getElementById('tl').innerHTML=tl.map((t,i)=>`<li class="${i===0?'now':''}"><span class="when">${t[0]}</span><div><b>${t[1]}</b>${t[2].map(x=>`<p>${x}</p>`).join('')}</div></li>`).join('');
+
+const pack=[["Clothes",["Light, quick-dry shirts and trousers","Warm jacket or fleece for Lembang and Kawah Putih","Light rain jacket or poncho","Long trousers, not shorts, for mosques","Change of clothes and a towel for the hot spring","Sandals or slippers for the hot spring and rain"]],["Rain kit",["Compact umbrella","Waterproof shoes with grip","Dry bag or zip bags for phone and passport","Spare socks"]],["Gear",["Power bank, under 20,000 mAh for flights","Small daypack","Face mask for the sulphur at Kawah Putih","Sunglasses and sunblock","Water bottle","Mosquito repellent for Jakarta"]],["Papers and money",["Passport, valid 6+ months","All Indonesia arrival card QR","Whoosh tickets and hotel bookings, saved offline","Some cash in rupiah, about Rp 1 million each","Card with low foreign fees (Wise or BigPay)","Travel insurance"]]];
+const K='bdg-pack';let saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const pl=document.getElementById('plist');
+pl.innerHTML=pack.map((g,gi)=>`<div class="pk"><h3>${g[0]}</h3>${g[1].map((it,ii)=>{const id=`p${gi}-${ii}`;return `<label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span>${it}</span></label>`}).join('')}</div>`).join('');
+pl.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(saved))}catch(x){}});
+document.getElementById('reset').addEventListener('click',()=>{saved={};try{localStorage.removeItem(K)}catch(x){}pl.querySelectorAll('input').forEach(i=>i.checked=false)});
+
+const apps=[["Grab","Cars in Jakarta and Bandung, including the CGK pickup. Link your Malaysian card so you don't need cash."],["Gojek","Backup to Grab, often cheaper in Bandung. GoCar for cars, GoFood for delivery to the hotel on a rainy night."],["Whoosh (KCIC) or Traveloka","Buy Whoosh tickets with your passport, choose seats and show the QR at the gate. Traveloka and tiket.com also sell hotels and drivers."],["Touch 'n Go or MAE","Scan Indonesian QRIS codes at shops and warungs and pay from ringgit. Check cross-border QR is switched on."],["Google Maps","Works well in Indonesia. Download the Bandung and Jakarta areas offline for the hills."],["WhatsApp","Drivers and hotels in Indonesia all use it. Save your driver's number before day 2."],["All Indonesia","The official arrival card site (allindonesia.imigrasi.go.id). Fill it in up to 3 days before you land."],["Muslim Pro","Prayer times and qibla. Jumaat on day 2 is around 11:45 to 12:30."]];
+document.getElementById('alist').innerHTML=apps.map(a=>`<div class="app"><b>${a[0]}</b><p>${a[1]}</p></div>`).join('');
+
+const s=document.getElementById('psvg');
+const pts=[["Jakarta",0,10],["Bandung",0.7,770],["Tangkuban Perahu",1.5,1830],["Bandung",2.05,770],["Kawah Putih",2.5,2430],["Bandung",3.05,770],["Jakarta",3.8,10],["CGK",4.8,10]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const m={l:14,r:14,t:44,b:34};const x=v=>m.l+v/5*(W-m.l-m.r);const y=v=>m.t+(1-v/2700)*(H-m.t-m.b);
+ let d=`M${x(0)},${y(10)}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const cx=(x(a[1])+x(b[1]))/2;d+=` C${cx},${y(a[2])} ${cx},${y(b[2])} ${x(b[1])},${y(b[2])}`}
+ const area=d+` L${x(5)},${H} L${x(0)},${H} Z`;const small=W<520;
+ const lab=pts.map((p,i)=>{if(small&&(i===3||i===5||i===7))return '';if(i===5||i===3)return `<circle cx="${x(p[1])}" cy="${y(p[2])}" r="4" fill="#cfe3f7"/>`;const px=x(p[1]),py=y(p[2]);const anc=i===0?'start':i===pts.length-1?'end':'middle';const hi=p[2]>1500;const nm=small&&i===2?'Tangkuban':p[0];return `<circle cx="${px}" cy="${py}" r="5" fill="${hi?'#ff8a7a':'#cfe3f7'}"/><text x="${px}" y="${py-12}" text-anchor="${anc}" fill="#fff" font-size="14" font-weight="600">${nm}${hi?' '+p[2].toLocaleString()+' m':''}</text>`}).join('');
+ const dl=[1,2,3,4,5].map(i=>`<text x="${x(i-0.5)}" y="${H-10}" text-anchor="middle" fill="#b6cce6" font-size="13">Day ${i}</text>`).join('');
+ const cloud=(cx,cy)=>`<g opacity=".85"><ellipse cx="${cx}" cy="${cy}" rx="22" ry="10" fill="#eef4fb"/><ellipse cx="${cx-10}" cy="${cy-6}" rx="11" ry="9" fill="#eef4fb"/><ellipse cx="${cx+8}" cy="${cy-8}" rx="13" ry="11" fill="#eef4fb"/>${[-12,-2,8,18].map((o,j)=>`<line x1="${cx+o-6}" y1="${cy+14+j%2*4}" x2="${cx+o-10}" y2="${cy+24+j%2*4}" stroke="#9cc9f2" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`;
+ const clouds=small?'':[cloud(x(1.85),m.t+18),cloud(x(2.85),m.t+30)].join('');
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9be0"/><stop offset="1" stop-color="#14305a"/></linearGradient></defs><path d="${area}" fill="url(#g)"/>${clouds}<path id="trail" d="${d}" fill="none" stroke="#ffffff" stroke-width="3"/>${dl}${lab}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+<script>
+{
+const P=(Array.isArray(window.TRAVELLERS)&&window.TRAVELLERS.length===2?window.TRAVELLERS:["Zaini","Irfan"]).map(n=>String(n).slice(0,20)),R=4400,LK="bdg-split2",CODE=String(window.SPLIT_CODE||"");
+const API=String(window.SPLIT_API||"").trim();
+let items=[],mode="local",busy=false;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rm=e=>e.cur==="IDR"?e.amt/R:e.amt;
+const money=n=>"RM"+(Math.round(n*100)/100).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+const amtTxt=e=>e.cur==="IDR"?"Rp"+Math.round(Number(e.amt)).toLocaleString("en-MY"):"RM"+Number(e.amt).toFixed(2);
+$("sby").innerHTML=P.map(n=>`<option>${esc(n)}</option>`).join("");
+$("samong").innerHTML=P.map((n,i)=>`<label for="sa${i}"><input type="checkbox" id="sa${i}" value="${esc(n)}" checked>${esc(n)}</label>`).join("");
+function calc(){const net=Object.fromEntries(P.map(n=>[n,0]));for(const e of items){const v=rm(e),ok=(e.among||[]).filter(n=>n in net);if(!(e.by in net)||!ok.length||!(v>0))continue;net[e.by]+=v;ok.forEach(n=>net[n]-=v/ok.length)}return net}
+function settle(net){const d=P.map(n=>({n,v:net[n]})),cr=d.filter(x=>x.v>0.005).sort((a,b)=>b.v-a.v),de=d.filter(x=>x.v<-0.005).sort((a,b)=>a.v-b.v),out=[];let i=0,j=0;while(i<de.length&&j<cr.length){const a=Math.min(-de[i].v,cr[j].v);out.push([de[i].n,cr[j].n,a]);de[i].v+=a;cr[j].v-=a;if(de[i].v>-0.005)i++;if(cr[j].v<0.005)j++}return out}
+function render(){
+ const net=calc(),max=Math.max(1,...P.map(n=>Math.abs(net[n])));
+ $("sbal").innerHTML=`<div class="sb">${P.map(n=>{const v=net[n],w=Math.abs(v)/max*50;return `<b>${esc(n)}</b><span class="bar"><i style="${v>=0?`left:50%;width:${w}%;background:var(--ice)`:`right:50%;width:${w}%;background:var(--red)`}"></i></span><span class="v">${v>=0?"+":"−"}${money(Math.abs(v))}</span>`}).join("")}</div>`;
+ const st=settle(net);
+ $("ssettle").innerHTML=st.length?st.map(x=>`<li><b>${esc(x[0])}</b> pays <b>${esc(x[1])}</b> ${money(x[2])} (about Rp${Math.round(x[2]*R).toLocaleString("en-MY")})</li>`).join(""):'<li style="list-style:none;margin-left:-20px" class="muted">All square. Add an expense to start.</li>';
+ const tot=items.reduce((a,e)=>a+rm(e),0);
+ $("slist").innerHTML=items.length?items.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).map(e=>`<tr><td data-l="What">${esc(e.desc)}</td><td data-l="Paid by">${esc(e.by)}</td><td data-l="Split">${(e.among||[]).length===P.length?"Both":esc((e.among||[]).join(", "))}</td><td data-l="Amount" class="n">${esc(amtTxt(e))}</td><td data-l="RM" class="n">${money(rm(e))}</td><td><button class="sdel" data-id="${esc(e.id)}" type="button">Delete</button></td></tr>`).join("")+`<tr><td data-l="What"><b>Total spent</b></td><td></td><td></td><td></td><td data-l="RM" class="n"><b>${money(tot)}</b></td><td></td></tr>`:'<tr><td colspan="6" class="muted">No expenses yet.</td></tr>';
+}
+function loadLocal(){try{items=JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){items=[]}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(items))}catch(e){}}
+const stamp=()=>new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+const okMsg=()=>"Shared list, synced "+stamp()+". You both see the same expenses.";
+async function api(body){
+ const r=body?await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,code:CODE})}):await fetch(API+(API.includes("?")?"&":"?")+"code="+encodeURIComponent(CODE)+"&t="+Date.now());
+ const d=await r.json();if(d.error)throw new Error(d.error);return d.items||[];
+}
+async function pull(){if(mode!=="shared"||busy)return;try{items=await api();saveLocal();render();$("smode").textContent=okMsg()}catch(e){$("smode").textContent=e.message==="bad_code"?"The shared list rejected the request. Check the code in config.js.":"Offline right now. Showing the last list; it will sync when you have signal."}}
+async function connect(){mode="shared";$("smode").textContent="Connecting to the shared list…";
+ try{items=await api();saveLocal();render();$("smode").textContent=okMsg()}
+ catch(e){mode="local";loadLocal();render();$("smode").textContent=e.message==="bad_code"?"The shared list rejected the request. Check the code in config.js.":"Couldn't reach the shared list. Showing this phone's copy; check your signal."}}
+loadLocal();render();
+if(!API){$("smode").textContent="Saved on this phone only. (The shared list isn't set up yet: see SETUP.md.)"}
+else{connect();setInterval(pull,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});}
+$("sform").addEventListener("submit",async ev=>{ev.preventDefault();$("serr").textContent="";
+ const among=[...$("samong").querySelectorAll("input:checked")].map(i=>i.value),amt=parseFloat($("samt").value),desc=$("sdesc").value.trim();
+ if(!desc||!(amt>0)){$("serr").textContent="Add a description and an amount.";return}
+ if(!among.length){$("serr").textContent="Tick at least one person to split with.";return}
+ const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),desc,amt,cur:$("scur").value,by:$("sby").value,among,ts:Date.now()};
+ const b=$("sadd");
+ if(mode==="shared"){busy=true;b.disabled=true;b.textContent="Saving…";try{items=await api({action:"add",item:e});saveLocal();render()}catch(x){$("serr").textContent="Couldn't save. Check your signal and tap Add again; nothing was lost from the form.";busy=false;b.disabled=false;b.textContent="Add expense";return}busy=false;b.disabled=false;b.textContent="Add expense"}
+ else{items.push(e);saveLocal();render()}
+ $("sdesc").value="";$("samt").value="";$("sdesc").focus();});
+$("slist").addEventListener("click",async ev=>{const b=ev.target.closest(".sdel");if(!b)return;const id=b.dataset.id;
+ if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Tap to confirm";setTimeout(()=>{b.dataset.c="";b.textContent="Delete"},3000);return}
+ if(mode==="shared"){busy=true;try{items=await api({action:"delete",id});saveLocal();render()}catch(x){$("serr").textContent="Couldn't delete. Try again when you have signal."}busy=false}else{items=items.filter(e=>e.id!==id);saveLocal();render()}});
+$("scopy").addEventListener("click",async()=>{const net=calc(),st=settle(net);const t=["Bandung trip split (RM)",...P.map(n=>`${n}: ${net[n]>=0?"+":"-"}${money(Math.abs(net[n]))}`),"",...(st.length?st.map(x=>`${x[0]} pays ${x[1]} ${money(x[2])}`):["All square"])].join("\n");
+ try{await navigator.clipboard.writeText(t);$("scopy").textContent="Copied"}catch(e){$("scopy").textContent="Copy blocked, long-press to select"}setTimeout(()=>$("scopy").textContent="Copy summary for WhatsApp",2500)});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),KR='bdg-rate';
+let rate=4400;try{const v=parseFloat(localStorage.getItem(KR));if(v>0)rate=v}catch(e){}
+const num=t=>{const v=parseFloat(String(t).replace(/[^0-9.]/g,''));return isFinite(v)?v:NaN};
+const fi=n=>Math.round(n).toLocaleString('en-MY'),fm=n=>n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const I=$('cvi'),M=$('cvm'),Rt=$('cvr');Rt.value=fi(rate);
+const fromI=()=>{const v=num(I.value);M.value=v>0?fm(v/rate):''};
+const fromM=()=>{const v=num(M.value);I.value=v>0?fi(v*rate):''};
+I.addEventListener('input',()=>{const v=num(I.value);if(v>0){const pos=I.value.length;I.value=fi(v)}fromI()});
+M.addEventListener('input',fromM);
+Rt.addEventListener('change',()=>{const v=num(Rt.value);if(v>0){rate=v;try{localStorage.setItem(KR,String(v))}catch(e){}}Rt.value=fi(rate);fromI()});
+$('cvq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;I.value=fi(+b.dataset.v);fromI()});
+}
+</script>
+</body>
+</html>

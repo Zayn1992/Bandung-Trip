@@ -149,7 +149,7 @@ footer a{color:#ffd9d4}
   </div>
 </header>
 
-<nav><div class="scroll"><a href="#plan">Day by day</a><a href="#photos">Gallery</a><a href="#shots">Photo &amp; OOTD</a><a href="#costs">Costs</a><a href="#split">Split bills</a><a href="#book">Booking</a><a href="#pack">Packing</a><a href="#apps">Apps</a><a href="#food">Halal food</a><a href="#tips">Before you fly</a><a href="#plan-b">More TikTok spots</a></div></nav>
+<nav><div class="scroll"><a href="#plan">Day by day</a><a href="#photos">Gallery</a><a href="#shots">Photo &amp; OOTD</a><a href="#costs">Costs</a><a href="#split">Split bills</a><a href="#book">Booking</a><a href="#pack">Packing</a><a href="#apps">Apps</a><a href="#eat">Viral food</a><a href="#shop">Shopping</a><a href="#food">Halal food</a><a href="#tips">Before you fly</a><a href="#plan-b">More TikTok spots</a></div></nav>
 
 <section class="band" id="plan"><div class="wrap">
   <h2>Day by day</h2>
@@ -237,6 +237,29 @@ footer a{color:#ffd9d4}
   <div class="apps" id="alist"></div>
 </div></section>
 
+<section class="band" id="eat" style="background:var(--icebg)"><div class="wrap">
+  <h2>Viral food to try</h2>
+  <p class="muted" style="margin-top:0">The Bandung spots Malaysian food TikTok keeps posting, and where each fits in the plan. Bandung food is mostly halal, but places around Cibadak and Chinatown may not be: look for the MUI halal logo or ask "halal?".</p>
+  <div class="apps" id="eatlist"></div>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap grid2">
+  <div class="panel"><h3>Where to shop</h3><ul>
+    <li><b>Bandung, day 4 morning:</b> Pasar Baru Trade Center for tudung, telekung, kain pasang, batik, baju Melayu and kerepek. The wholesale floors upstairs are cheapest.</li>
+    <li><b>Bandung, day 4 late morning:</b> Heritage and the factory outlets on Jalan Riau for branded clothes, jackets and shoes.</li>
+    <li><b>Bandung oleh-oleh:</b> Kartika Sari pisang bolen, Amanda brownies, keripik and dodol. All halal.</li>
+    <li><b>Jakarta, day 4 night:</b> Sarinah for batik and crafts, Grand Indonesia for brands, both by your hotel.</li>
+    <li><b>Jakarta, day 5 morning:</b> Tanah Abang and Thamrin City, the giant textile market. Cheapest of all for bulk buys.</li>
+  </ul></div>
+  <div class="panel"><h3>Shopping tips</h3><ul>
+    <li>At Pasar Baru and Tanah Abang, ask the price, offer about 60 to 70% and meet in the middle. Buying several pieces gets a better price.</li>
+    <li>Outlets and malls have fixed prices and take cards. Market stalls prefer cash or QRIS, so pay with your Touch 'n Go or MAE.</li>
+    <li>Use the Rp ⇄ RM converter in Split bills to check prices on the spot.</li>
+    <li>Shopping isn't in the cost table. Many Malaysians budget RM300 to RM800 each.</li>
+    <li>Check your flight's baggage allowance and add kilos online before you go.</li>
+  </ul></div>
+</div></section>
+
 <section class="band" id="food" style="background:var(--icebg)"><div class="wrap grid2">
   <div class="panel"><h3>Halal food made easy</h3><ul>
     <li>West Java is overwhelmingly Muslim, so almost every warung and restaurant is halal. In malls, look for the green <b>Halal MUI</b> logo; skip places marked <b>non-halal</b> or selling <b>babi</b>.</li>
@@ -289,12 +312,13 @@ const days=[
  {d:"Day 1 · Thu 17 Dec",h:"Land in Jakarta, Whoosh up to Bandung",alt:"10 → 770 m",items:[
   ["10:20","Land at Jakarta Soekarno-Hatta (CGK)","Show your All Indonesia QR at immigration. Bags and immigration take about an hour. Buy a local SIM or turn on your eSIM.","","cgk"],
   ["11:30","GrabCar to Halim Whoosh station","About 45 to 75 minutes on the toll road. Book from the official Grab pickup point.","Rp 250k a car"],
-  ["12:45","Halal lunch at Halim station","Food court and cafés inside the station. Pray Zuhur at the station musholla.","","halim"],
+  ["12:45","Lunch at Halim station","The station has about 80 food and shop stalls, mostly local Indonesian food: nasi campur, soto, bakso, kopi. Eat here, pray Zuhur at the station musholla, and you're 2 minutes from the gate. Running late? The Whoosh dining car (car 5) sells meals and drinks.","","halim"],
   ["13:30","Whoosh to Padalarang","About 30 minutes at up to 350 km/h. Book a fixed seat in Premium Economy.","Rp 250k","whoosh"],
   ["14:15","Free feeder train to Bandung station","Included with your Whoosh ticket. Board at Padalarang on the connecting platform; about 20 minutes.","free","padalarang"],
   ["15:00","Grab to your hotel","Stay around Braga or Asia Afrika: central, walkable, halfway between Lembang and Ciwidey.",""],
   ["16:30","Masjid Raya Bandung and Alun-alun","The grand mosque on the city square. Climb a minaret for the view if it's open, then walk Jalan Asia Afrika.","","masjidraya"],
-  ["19:00","Braga at night, halal dinner","The old Dutch shopping street. Try mie kocok or sate maranggi nearby.","","braga"]],
+  ["18:30","Dinner at Nasi Bancakan","Viral Sundanese buffet: pick lauk from clay pots, pay by what you take. On Jalan Trunojoyo, 10 minutes from Braga.","viral food",""],
+  ["20:00","Braga at night","The old Dutch shopping street. Coffee at Kopi Toko Djawa, an old bookshop turned café, or surabi pancakes nearby.","","braga"]],
   note:"If your flight is late, skip lunch at Halim and take the next Whoosh: trains run about every 30 to 60 minutes. Change the seat in the app."},
  {d:"Day 2 · Fri 18 Dec",h:"Tangkuban Perahu and Lembang",alt:"770 → 1,830 m",items:[
   ["06:30","Driver picks you up","About an hour north. Going early beats the mist that rolls in by late morning.",""],
@@ -315,28 +339,31 @@ const days=[
   ["10:45","Situ Patenggang","A lake inside the tea estate. Take a boat to Batu Cinta, the 'love rock' island.","about Rp 60k","patenggang"],
   ["12:30","Lunch and Zuhur","Sundanese set meals around the lake, or the Glamping Lakeside café for the view.",""],
   ["13:30","Kawah Rengganis hot spring river","Sit in a warm natural stream; good even in the rain. Bring a change of clothes.","about Rp 30k","rengganis"],
-  ["15:00","Strawberry picking on the way back","Ciwidey is famous for it. Pay by the kilo.","Rp 35k a kg","strawberry"],
-  ["17:30","Back in Bandung, easy evening","Dinner near the hotel. Pack tonight for tomorrow's check-out.",""]],
+  ["15:00","Drive back to Bandung","About 2 hours. Leaving now beats the Saturday jam and leaves time to freshen up before the evening.",""],
+  ["19:00","Dinner at Iga Bakar Si Jangkung","Smoky grilled beef ribs with sambal, a TikTok favourite. Then an early night.","viral food",""],
+  ["21:30","Pack for check-out","Make room for tomorrow's shopping haul.",""]],
   note:"This is the coldest day. Wear a jacket and closed shoes. If heavy rain closes the crater, do the hot spring first and come back an hour later."},
  {d:"Day 4 · Sun 20 Dec",h:"Shopping, then Whoosh back to Jakarta",alt:"770 → 10 m",items:[
   ["04:30","Sunrise at Tebing Keraton (optional)","Only if the sky is clear. Back for breakfast by 07:30.","","keraton"],
-  ["09:00","Check out and shop","Pasar Baru Trade Center for kain, tudung, telekung and kerepek; or Rumah Mode factory outlet on Jalan Setiabudi. Leave bags at the hotel.","","pasarbaru"],
-  ["12:00","Halal lunch","Batagor and mie kocok are Bandung classics.","","batagor"],
+  ["08:30","Check out, Pasar Baru Trade Center","Floors of kain, tudung, telekung, batik, baju Melayu and kerepek at wholesale prices, the Malaysian favourite. Leave bags at the hotel and bargain.","shopping","pasarbaru"],
+  ["11:00","Jalan Riau factory outlets","Heritage and the other outlets on Jalan Riau (RE Martadinata) for branded clothes and jackets, 10 minutes from Pasar Baru.","shopping",""],
+  ["12:15","Oleh-oleh and lunch","Kartika Sari for pisang bolen and Amanda for brownies, the classic Bandung gifts. Lunch at Batagor Kingsley, or Mie Kocok Mang Dadeng if you want soup (open until 16:00).","viral food","batagor"],
   ["13:30","Grab to Bandung station, feeder to Padalarang","Or Grab straight to Padalarang Whoosh station, about 40 minutes.",""],
   ["15:00","Whoosh to Halim","Sunday afternoon at the start of school holidays: book this train now.","Rp 250k","whoosh2"],
   ["16:00","Grab to your Jakarta hotel","Stay near Thamrin or Sarinah. About 30 to 45 minutes.",""],
   ["17:30","Monas at dusk","The National Monument and its park. The monument is closed on Mondays, so today is your only chance to go up.","","monas"],
-  ["19:30","Dinner on Jalan Sabang","Nasi goreng kambing Kebon Sirih, sate and martabak, all halal.","","maranggi"]],
-  note:"If the Whoosh seat you want is sold out, take an earlier train rather than a later one: tomorrow has a flight to catch."},
- {d:"Day 5 · Mon 21 Dec",h:"Istiqlal, Kota Tua, airport train home",alt:"10 m",items:[
+  ["19:30","Dinner on Jalan Sabang","Nasi goreng kambing Kebon Sirih, sate and martabak, all halal.","","maranggi"],
+  ["20:30","Sarinah and Grand Indonesia","Sarinah, next to the Thamrin hotels, has Indonesian batik, crafts and snacks under one roof; Grand Indonesia mall across the road has the big brands. Both open until 22:00.","shopping",""]],
+  note:"If the Whoosh seat you want is sold out, take an earlier train rather than a later one: tomorrow has a flight to catch. Big shopping bags go on the racks at each end of the carriage."},
+ {d:"Day 5 · Mon 21 Dec",h:"Istiqlal, Tanah Abang, airport train home",alt:"10 m",items:[
   ["08:30","Check out, leave bags at the hotel","",""],
   ["09:00","Istiqlal Mosque","The largest mosque in Southeast Asia, across from Monas. Free visitor tours run from the guest entrance.","free","istiqlal"],
-  ["10:30","Kota Tua, Fatahillah Square","The old Dutch Batavia square with the history museum. Coffee and photos.","","kotatua"],
-  ["12:30","Lunch, collect bags","Keep it close to the hotel.",""],
+  ["10:00","Tanah Abang and Thamrin City","Southeast Asia's biggest textile market: kain, tudung, telekung, baju Melayu and batik at wholesale prices. Blok A is the main building; Thamrin City next door is calmer. Bargain, and keep your phone in a front pocket.","shopping",""],
+  ["12:30","Lunch, collect bags","Keep it close to the hotel. BNI City airport train station is 10 minutes from Tanah Abang.",""],
   ["14:30","Airport train from BNI City station","About 50 minutes, runs every 30 minutes, no traffic. Grab can take 1 to 2 hours on a weekday afternoon.","about Rp 70k","airporttrain"],
   ["15:45","At CGK, check in","Skytrain from the train station to your terminal. That leaves 4 hours before the flight.",""],
   ["19:55","Fly home to KL","",""]],
-  note:"No driving into traffic today. If the morning runs late, drop Kota Tua and stay near the hotel: the airport train is the fixed point of the day."}
+  note:"No driving into traffic today. Stop shopping by 12:30 whatever happens: the airport train is the fixed point of the day. Pack big buys into one bag for check-in."}
 ];
 const C='https://commons.wikimedia.org/wiki/File:';
 const ph={
@@ -382,7 +409,7 @@ document.getElementById('gal').innerHTML=gk.map(k=>fig(k,'gf')).join('');
 document.getElementById('xfig').outerHTML=fig('asiaafrica','gf');document.getElementById('sfig').outerHTML=fig('keraton','gf');
 
 const R=4400;
-const costs=[["GrabCar CGK → Halim (Rp 250k, shared by 2)",125000],["Whoosh Premium Economy, Jakarta ⇄ Bandung, with free feeder train",500000],["Car with driver, days 2 and 3, fuel, tolls and parking (about Rp 2m shared by 2)",1000000],["Tangkuban Perahu foreign ticket",200000],["Orchid Forest, Floating Market, Farmhouse, Dusun Bambu",190000],["Kawah Putih ticket and shuttle",115000],["Ranca Upas, Situ Patenggang boat, Rengganis, strawberries",160000],["Grab rides in Bandung and Jakarta",150000],["Airport train BNI City → CGK",70000],["Bandung hotel, 3 nights in a twin room (about Rp 650k a night)",975000],["Jakarta hotel, 1 night near Thamrin (about Rp 900k)",450000],["Food, 5 days",1000000],["eSIM or local SIM, 5 days",100000],["Tips for driver, ponchos, masks, small fees",150000]];
+const costs=[["GrabCar CGK → Halim (Rp 250k, shared by 2)",125000],["Whoosh Premium Economy, Jakarta ⇄ Bandung, with free feeder train",500000],["Car with driver, days 2 and 3, fuel, tolls and parking (about Rp 2m shared by 2)",1000000],["Tangkuban Perahu foreign ticket",200000],["Orchid Forest, Floating Market, Farmhouse, Dusun Bambu",190000],["Kawah Putih ticket and shuttle",115000],["Ranca Upas, Situ Patenggang boat, Kawah Rengganis",125000],["Grab rides in Bandung and Jakarta",150000],["Airport train BNI City → CGK",70000],["Bandung hotel, 3 nights in a twin room (about Rp 650k a night)",975000],["Jakarta hotel, 1 night near Thamrin (about Rp 900k)",450000],["Food, 5 days",1000000],["eSIM or local SIM, 5 days",100000],["Tips for driver, ponchos, masks, small fees",150000]];
 const tot=costs.reduce((a,c)=>a+c[1],0);
 const f=n=>n.toLocaleString('en-MY',{maximumFractionDigits:0});
 document.getElementById('cbody').innerHTML=costs.map(c=>`<tr><td>${c[0]}</td><td class="n">${f(c[1])}</td><td class="n">${f(Math.round(c[1]/R))}</td></tr>`).join('');
@@ -423,10 +450,12 @@ const shots=[
 document.getElementById('slist2').innerHTML=shots.map(x=>{const s=x.sw.map((c,i)=>[P[i],c]);return `<article class="shot"><div class="ill">${comp(x)}</div><div class="in"><h3>${x.t}</h3><p class="when">${x.w}</p><dl><dt>The shot</dt><dd>${x.shot}</dd><dt>Camera</dt><dd>${x.cam}</dd><dt>OOTD</dt><dd>${x.ootd}</dd></dl><details class="ai"><summary>AI photo prompt</summary><p>${aip(x)}</p><button class="btn aicp" type="button">Copy prompt</button></details><div class="sw">${s.map(c=>`<span><i style="background:${c[1]}"></i>${esc(c[0])}</span>`).join('')}</div></div></article>`}).join('');
 document.getElementById('slist2').addEventListener('click',async e=>{const b=e.target.closest('.aicp');if(!b)return;const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){b.textContent='Long-press the text to copy'}setTimeout(()=>b.textContent='Copy prompt',2500)});
 
+const eat=[["Nasi Bancakan","Sundanese buffet served from clay pots with sambal and lalapan. Jalan Trunojoyo, 10:00 to 21:00.","Day 1 dinner"],["Batagor Kingsley","The famous fried fish dumplings in peanut sauce. Central Bandung, 09:00 to 21:00.","Day 4 lunch"],["Mie Kocok Mang Dadeng","Rich beef noodle soup with tendon, a Bandung classic. Jalan Cibadak, 08:00 to 16:00; often sells out.","Day 4 lunch"],["Iga Bakar Si Jangkung","Smoky grilled beef ribs with sambal. Evenings from 16:00.","Day 3 dinner"],["Surabi Enhaii","Hot rice-flour pancakes with toppings from oncom to cheese and durian. 09:00 to 21:00.","Day 1 or 3 evening"],["Martabak San Francisco","Thick sweet martabak with chocolate, cheese or Nutella. Jalan Riau, 16:00 to 23:00. Check the halal sign.","Dessert, any night"],["Seblak","Spicy, soupy wet krupuk with egg and chicken: the viral Bandung street dish. Any seblak stall; ask for level 1 or 2.","Anytime"],["Sate Maranggi","Sweet, smoky beef satay from the Purwakarta region, sold all over Bandung.","Day 2 or 4"],["Lontong Cibadak","Breakfast lontong with curry; people queue from 07:00. Jalan Cibadak.","Day 4 breakfast"]];
+document.getElementById('eatlist').innerHTML=eat.map(a=>`<div class="app"><b>${a[0]}</b> <span class="tag">${a[2]}</span><p>${a[1]}</p></div>`).join('');
 const tl=[["Now","Book trains, hotels and driver",["Whoosh both ways on the Whoosh app, Traveloka or tiket.com: Thu 17 Dec Halim → Padalarang about 13:30, Sun 20 Dec Padalarang → Halim about 15:00. Sunday sells out first.","Hotels: 3 nights in Bandung (Braga or Asia Afrika area), 1 night in Jakarta near Thamrin.","Car with driver for Fri 18 and Sat 19 Dec on Klook or Traveloka, or a WhatsApp driver from a friend's recommendation. Confirm 06:30 and 05:30 pickups, and that Ciwidey is included."]],
 ["By 12 Dec","Money, data, insurance",["Travel insurance for both of you.","Buy an Indonesia eSIM, or turn on roaming with your Malaysian telco.","Check your e-wallet can scan QRIS (Touch 'n Go eWallet and Maybank MAE can). Order a Wise or BigPay card as backup."]],
 ["14 to 16 Dec","Arrival card",["Fill in the All Indonesia arrival card for each of you on the official site, no earlier than 3 days before landing. Screenshot the QR."]],
-["16 Dec","Final checks",["Check the Bandung forecast and crater status. Message the driver to confirm.","Change about Rp 1 million each into cash in KL for warungs, parking and tips."]],
+["16 Dec","Final checks",["Check the Bandung forecast and crater status. Message the driver to confirm.","Planning to shop a lot? Add extra checked baggage for the flight home online now; it costs much more at the airport.","Change about Rp 1 million each into cash in KL for warungs, parking and tips."]],
 ["20 Dec","Online check-in",["Check in for the 19:55 flight home and note the CGK terminal."]]];
 document.getElementById('tl').innerHTML=tl.map((t,i)=>`<li class="${i===0?'now':''}"><span class="when">${t[0]}</span><div><b>${t[1]}</b>${t[2].map(x=>`<p>${x}</p>`).join('')}</div></li>`).join('');
 

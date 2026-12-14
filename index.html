@@ -295,8 +295,8 @@ footer a{color:#ffd9d4}
 <section class="band" id="plan-b" style="background:var(--icebg)"><div class="wrap">
   <h2>Other TikTok favourites</h2>
   <div class="grid2">
-    <div class="panel"><h3>The Great Asia Africa, Lembang</h3>
-      <p>Seven themed "countries" on one hillside, from a Japanese street to an Indian palace. Great rain backup on day 2 since parts are covered. Entry is about Rp 60,000. Swap it in for the Farmhouse if you prefer.</p>
+    <div class="panel"><h3>Kota Tua, Jakarta</h3>
+      <p>The old Dutch Batavia square with the history museum and Café Batavia. It was swapped out on day 5 for Tanah Abang shopping. If you'd rather do history than shopping, go here at 10:00 instead; it's 20 minutes from the hotel by Grab.</p>
       <figure class="gf" id="xfig"></figure></div>
     <div class="panel"><h3>Tebing Keraton, Dago</h3>
       <p>The sunrise cliff above a sea of mist and pine forest, 30 minutes from the city. Worth the 04:30 alarm on day 4 only if the sky is clear the night before. Small entry fee; wear shoes with grip as the path gets muddy.</p>
@@ -327,10 +327,11 @@ const days=[
   ["10:00","Orchid Forest Cikole","Pine forest with a long hanging bridge and orchid houses. Very photogenic in the mist.","about Rp 50k","orchid"],
   ["11:45","Jumaat prayer in Lembang","Your driver will take you to a masjid in Lembang town.","",""],
   ["13:00","Lunch at Floating Market Lembang","Food boats on a lake: bakso, sate, surabi. Entry includes a drink voucher.","Rp 35k","floating"],
-  ["14:30","Farmhouse Susu Lembang","The Hobbit-house and European-village spot all over Malaysian TikTok. Fresh milk and costume photos. Mostly outdoors, so bring the umbrella.","Rp 75k",""],
-  ["16:30","Early dinner at Dusun Bambu","Sundanese food in bamboo huts over a lake, in the hills west of Lembang.","","dusun"],
-  ["18:30","Drive back to Bandung","Friday evening traffic down from Lembang is slow. Allow 1 to 1.5 hours.",""]],
-  note:"Rain plan: if it pours after lunch, swap the Farmhouse for The Great Asia Africa, which has covered sections. If the crater is shut for gas, go straight to Orchid Forest."},
+  ["14:15","Farmhouse Susu Lembang","The Hobbit-house and European-village spot all over Malaysian TikTok. Fresh milk and costume photos. Mostly outdoors, so bring the umbrella.","Rp 75k",""],
+  ["15:30","The Great Asia Africa","Next door to the Farmhouse: seven themed 'countries' on one hillside, from a Japanese street to an Indian palace and a Korean village. Parts are covered, good if it rains.","about Rp 60k","asiaafrica"],
+  ["17:30","Early dinner at Dusun Bambu","Sundanese food in bamboo huts over a lake, in the hills west of Lembang.","","dusun"],
+  ["19:15","Drive back to Bandung","Friday evening traffic down from Lembang is slow. Allow 1 to 1.5 hours.",""]],
+  note:"Rain plan: if it pours after lunch, cut the Farmhouse short and spend longer in The Great Asia Africa's covered sections. If the crater is shut for gas, go straight to Orchid Forest."},
  {d:"Day 3 · Sat 19 Dec",h:"Kawah Putih and the Ciwidey tea hills",alt:"770 → 2,430 m",items:[
   ["05:30","Driver picks you up","About 2 hours south. Saturday crowds start by 09:00, and the crater is clearest early.",""],
   ["07:30","Kawah Putih","The milky turquoise crater lake. Take the shuttle up from the car park. Stay 15 to 20 minutes by the water because of the sulphur.","Rp 115k","kawahputih"],
@@ -406,10 +407,10 @@ document.getElementById('days').innerHTML=days.map(x=>`<article class="day"><div
 
 const gk=['kawahputih','kawahputih2','tangkuban2','tea2','patenggang','rengganis','orchid','floating','keraton','gedungsate','braga','miekocok','istiqlal','kotatua'];
 document.getElementById('gal').innerHTML=gk.map(k=>fig(k,'gf')).join('');
-document.getElementById('xfig').outerHTML=fig('asiaafrica','gf');document.getElementById('sfig').outerHTML=fig('keraton','gf');
+document.getElementById('xfig').outerHTML=fig('kotatua','gf');document.getElementById('sfig').outerHTML=fig('keraton','gf');
 
 const R=4400;
-const costs=[["GrabCar CGK → Halim (Rp 250k, shared by 2)",125000],["Whoosh Premium Economy, Jakarta ⇄ Bandung, with free feeder train",500000],["Car with driver, days 2 and 3, fuel, tolls and parking (about Rp 2m shared by 2)",1000000],["Tangkuban Perahu foreign ticket",200000],["Orchid Forest, Floating Market, Farmhouse, Dusun Bambu",190000],["Kawah Putih ticket and shuttle",115000],["Ranca Upas, Situ Patenggang boat, Kawah Rengganis",125000],["Grab rides in Bandung and Jakarta",150000],["Airport train BNI City → CGK",70000],["Bandung hotel, 3 nights in a twin room (about Rp 650k a night)",975000],["Jakarta hotel, 1 night near Thamrin (about Rp 900k)",450000],["Food, 5 days",1000000],["eSIM or local SIM, 5 days",100000],["Tips for driver, ponchos, masks, small fees",150000]];
+const costs=[["GrabCar CGK → Halim (Rp 250k, shared by 2)",125000],["Whoosh Premium Economy, Jakarta ⇄ Bandung, with free feeder train",500000],["Car with driver, days 2 and 3, fuel, tolls and parking (about Rp 2m shared by 2)",1000000],["Tangkuban Perahu foreign ticket",200000],["Orchid Forest, Floating Market, Farmhouse, Great Asia Africa, Dusun Bambu",250000],["Kawah Putih ticket and shuttle",115000],["Ranca Upas, Situ Patenggang boat, Kawah Rengganis",125000],["Grab rides in Bandung and Jakarta",150000],["Airport train BNI City → CGK",70000],["Bandung hotel, 3 nights in a twin room (about Rp 650k a night)",975000],["Jakarta hotel, 1 night near Thamrin (about Rp 900k)",450000],["Food, 5 days",1000000],["eSIM or local SIM, 5 days",100000],["Tips for driver, ponchos, masks, small fees",150000]];
 const tot=costs.reduce((a,c)=>a+c[1],0);
 const f=n=>n.toLocaleString('en-MY',{maximumFractionDigits:0});
 document.getElementById('cbody').innerHTML=costs.map(c=>`<tr><td>${c[0]}</td><td class="n">${f(c[1])}</td><td class="n">${f(Math.round(c[1]/R))}</td></tr>`).join('');

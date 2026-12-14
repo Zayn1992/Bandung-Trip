@@ -1,0 +1,51 @@
+name: Get trip photos
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos from Wikimedia Commons
+        run: |
+          get() { curl -fsSL --retry 3 -A "BandungTripSite/1.0 (GitHub Actions)" -o "$1.jpg" "$2" && echo "ok $1" || echo "FAILED $1"; sleep 1; }
+          get cgk "https://commons.wikimedia.org/wiki/Special:FilePath/Soekarno-Hatta_International_Airport_Terminal_3_front.JPG?width=960"
+          get halim "https://commons.wikimedia.org/wiki/Special:FilePath/Halim_High-speed_Train_Station_20240321.jpg?width=960"
+          get whoosh "https://commons.wikimedia.org/wiki/Special:FilePath/Whoosh_High-speed_Train_Approaching_Padalarang.jpg?width=960"
+          get padalarang "https://commons.wikimedia.org/wiki/Special:FilePath/Padalarang_HSR_westbound_platform_20240610_073908.jpg?width=960"
+          get masjidraya "https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_Raya_Bandung_menara_dua_sisi.jpg?width=960"
+          get braga "https://commons.wikimedia.org/wiki/Special:FilePath/Braga_Street_2023.jpg?width=960"
+          get tangkuban "https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_View_of_Kawah_Ratu_Crater_in_Mt.Tangkuban_Perahu.jpg?width=960"
+          get tangkuban2 "https://commons.wikimedia.org/wiki/Special:FilePath/Tangkuban_Perahu_Java59.jpg?width=960"
+          get kawahdomas "https://commons.wikimedia.org/wiki/Special:FilePath/Kawah_Domas_%2826242988444%29.jpg?width=960"
+          get orchid "https://commons.wikimedia.org/wiki/Special:FilePath/Taman_Orchid_Forest%2C_Cikole%2C_Lembang_Bandung.jpg?width=960"
+          get floating "https://commons.wikimedia.org/wiki/Special:FilePath/Floating_Market_Lembang_%2827031698372%29.jpg?width=960"
+          get dusun "https://commons.wikimedia.org/wiki/Special:FilePath/Dusun_Bambu.jpg?width=960"
+          get kawahputih "https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_Kawah_Putih_%28White_Crater_Lake%29_-_Bandung%2C_Indonesia%2C_2022-04-22.jpg?width=960"
+          get kawahputih2 "https://commons.wikimedia.org/wiki/Special:FilePath/Kawah_Putih_Ciwidey.jpg?width=960"
+          get rancaupas "https://commons.wikimedia.org/wiki/Special:FilePath/Penangkaran_Rusa_Ranca_Upas%2C_Kampung_Cai%2C_Kabupaten_Bandung%2C_Jawa_Barat%2C_Indonesia_%282%29.jpg?width=960"
+          get tea "https://commons.wikimedia.org/wiki/Special:FilePath/Perkebunan_Teh_Rancabali.jpg?width=960"
+          get tea2 "https://commons.wikimedia.org/wiki/Special:FilePath/Kebun_teh_rancabali.jpg?width=960"
+          get patenggang "https://commons.wikimedia.org/wiki/Special:FilePath/Boats_at_Situ_Patenggang_Lake%2C_2014-08-21.jpg?width=960"
+          get rengganis "https://commons.wikimedia.org/wiki/Special:FilePath/Kawah_Rengganis.jpg?width=960"
+          get strawberry "https://commons.wikimedia.org/wiki/Special:FilePath/Strawberry_farm%2C_Ciwidey%2C_Bandung%2C_2014-08-21.jpg?width=960"
+          get keraton "https://commons.wikimedia.org/wiki/Special:FilePath/Tebing_Keraton_05.jpg?width=960"
+          get pasarbaru "https://commons.wikimedia.org/wiki/Special:FilePath/Pasar_Baru%2C_Otista%2C_Kota_Bandung_-_panoramio.jpg?width=960"
+          get batagor "https://commons.wikimedia.org/wiki/Special:FilePath/Batagor_dan_Bumbu_Kacang.jpg?width=960"
+          get miekocok "https://commons.wikimedia.org/wiki/Special:FilePath/Mie_Kocok_Bandung.jpg?width=960"
+          get maranggi "https://commons.wikimedia.org/wiki/Special:FilePath/Sate_Maranggi_2.jpg?width=960"
+          get monas "https://commons.wikimedia.org/wiki/Special:FilePath/Monumen_Nasional%2C_Jakarta%2C_Indonesia.jpg?width=960"
+          get istiqlal "https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_Istiqlal_Jakarta.jpg?width=960"
+          get kotatua "https://commons.wikimedia.org/wiki/Special:FilePath/Batavia_Fatahillah_Square%2C_Kota_Tua_Jakarta_01.jpg?width=960"
+          get airporttrain "https://commons.wikimedia.org/wiki/Special:FilePath/Soekarno-Hatta_Airport_Rail_Link_train_interior.jpg?width=960"
+          get gedungsate "https://commons.wikimedia.org/wiki/Special:FilePath/Gedung_Sate_Oktober_2024_-_Rahmatdenas.jpg?width=960"
+          get asiaafrica "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Asia_Africa_Lembang%2C_Bandung.jpg?width=960"
+          ls -la *.jpg
+      - name: Save photos to the repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add *.jpg
+          git commit -m "Add trip photos" || echo "nothing new"
+          git push
